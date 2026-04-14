@@ -23,6 +23,47 @@ command line tools in Go featuring:
   - structured file formats (supported via the
     [`urfave/cli-altsrc`][urfave/cli-altsrc] module)
 
+## User-friendly error messages
+
+Good error messages are a feature. `urfave/cli` aims to provide clear, helpful
+feedback when the user makes a mistake.
+
+**Typo in a command?**
+
+```
+$ my-app comit
+Incorrect Usage: "comit" is not a command.
+
+Did you mean "commit"?
+
+Run 'my-app --help' for a list of commands
+```
+
+**Typo in a flag?**
+
+```
+$ my-app --nam "John Doe"
+Incorrect Usage: flag provided but not defined: -nam
+
+Did you mean -name?
+```
+
+**Missing a required flag?**
+
+```
+$ my-app greet
+Incorrect Usage: required flag "name" not set
+
+NAME:
+   my-app greet - Greets a person
+
+USAGE:
+   my-app greet [command options] [arguments...]
+
+OPTIONS:
+   --name value, -n value  Name of the person to greet
+```
+
 ## Documentation
 
 See the hosted documentation website at <https://cli.urfave.org>. Contents of
